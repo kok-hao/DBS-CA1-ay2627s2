@@ -1,53 +1,45 @@
-require("dotenv").config();
-const express = require("express");
-const path = require("path");
+const express = require('express');
+const path = require('path');
 
-const authRoutes = require("./routes/auth");
-const productRoutes = require("./routes/products");
-const reviewRoutes = require("./routes/reviews");
+// Import route handlers
+const memberRouter = require('./routers/Member.router');
+const productRouter = require('./routers/Product.router');
+const reviewRouter = require('./routers/Review.router');
 
 const app = express();
 
+// Parse incoming JSON and form request bodies so req.body works
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "..", "public")));
 
-// API Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/product", productRoutes);
-app.use("/api/review", reviewRoutes);
+// Serve static files (HTML, CSS, JS) from ecommerce/public
+const publicDir = path.join(__dirname, '..', 'public');
+app.use(express.static(publicDir));
 
+// ==============================
+// API ROUTES
+// ==============================
 
-// Serve HTML pages
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "auth", "login", "index.html"));
-});
-app.get("/auth/login", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "auth", "login", "index.html"));
-});
-app.get("/auth/register", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "auth", "register", "index.html"));
-});
-app.get("/product/retrieve", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "product", "retrieve", "index.html"));
-});
-app.get("/review/create", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "review", "create", "index.html"));
-});
-app.get("/review/retrieve/all", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "review", "retrieve", "all", "index.html"));
-});
-app.get("/review/update", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "review", "update", "index.html"));
-});
-app.get("/review/delete", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "review", "delete", "index.html"));
-});
-app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "admin", "dashboard", "salesOrderSummary", "index.html"));
-});
+app.use('/api/auth', memberRouter);
+app.use('/api/product', productRouter);
+app.use('/api/review', reviewRouter);
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// ==============================
+// HTML PAGES
+// ==============================
+
+const sendPage = (page) => (req, res) => {
+  res.sendFile(path.join(publicDir, page, 'index.html'));
+};
+
+app.get('/', sendPage('auth/login'));
+app.get('/auth/login', sendPage('auth/login'));
+app.get('/auth/register', sendPage('auth/register'));
+app.get('/product/retrieve', sendPage('product/retrieve'));
+app.get('/review/create', sendPage('review/create'));
+app.get('/review/retrieve/all', sendPage('review/retrieve/all'));
+app.get('/review/update', sendPage('review/update'));
+app.get('/review/delete', sendPage('review/delete'));
+app.get('/admin/dashboard/salesOrderSummary', sendPage('admin/dashboard/salesOrderSummary'));
+
+module.exports = app;

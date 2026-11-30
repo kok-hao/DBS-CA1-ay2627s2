@@ -3,30 +3,30 @@
 
 let myReviews = [];
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
   if (!requireLogin()) return;
   loadReviews();
 });
 
 async function loadReviews() {
   try {
-    const { ok, data } = await apiRequest("/api/review/retrieve/all");
+    const { ok, data } = await apiRequest('/api/review/retrieve/all');
     if (!ok) {
-      showMessage(data.message, "error");
+      showMessage(data.message, 'error');
       return;
     }
     myReviews = data.reviews;
     renderReviews();
   } catch (err) {
-    showMessage("Failed to load reviews. Please try again.", "error");
+    showMessage('Failed to load reviews. Please try again.', 'error');
   }
 }
 
 function renderReviews() {
-  const list = document.getElementById("reviewList");
+  const list = document.getElementById('reviewList');
   const count = myReviews.length;
-  document.getElementById("reviewCount").textContent =
-    `You have written ${count} review${count !== 1 ? "s" : ""}`;
+  document.getElementById('reviewCount').textContent =
+    `You have written ${count} review${count !== 1 ? 's' : ''}`;
 
   if (count === 0) {
     list.innerHTML = `
@@ -39,9 +39,10 @@ function renderReviews() {
     return;
   }
 
-  list.innerHTML = myReviews.map((r) => {
-    const edited = new Date(r.updatedAt) > new Date(r.createdAt);
-    return `
+  list.innerHTML = myReviews
+    .map((r) => {
+      const edited = new Date(r.updatedAt) > new Date(r.createdAt);
+      return `
       <div class="card">
         <div class="review-header">
           <div class="review-product">${escapeHtml(r.productName)}</div>
@@ -50,21 +51,22 @@ function renderReviews() {
         <p class="review-text">${escapeHtml(r.reviewText)}</p>
         <div class="review-meta">
           <span>Posted ${formatDate(r.createdAt)}</span>
-          ${edited ? `<span>Edited ${formatDate(r.updatedAt)}</span>` : ""}
-          <span class="badge">💬 ${r.commentCount} comment${r.commentCount != 1 ? "s" : ""}</span>
+          ${edited ? `<span>Edited ${formatDate(r.updatedAt)}</span>` : ''}
+          <span class="badge">💬 ${r.commentCount} comment${r.commentCount != 1 ? 's' : ''}</span>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary btn-small" onclick="goTo('update', ${r.reviewId})">Update</button>
           <button class="btn btn-danger btn-small" onclick="goTo('delete', ${r.reviewId})">Delete</button>
         </div>
       </div>`;
-  }).join("");
+    })
+    .join('');
 }
 
 // Pass the chosen review to the update/delete page through localStorage
 // (the spec says a "retrieve single review" function is not needed)
 function goTo(page, reviewId) {
   const review = myReviews.find((r) => r.reviewId === reviewId);
-  localStorage.setItem("selectedReview", JSON.stringify(review));
+  localStorage.setItem('selectedReview', JSON.stringify(review));
   window.location.href = `/review/${page}`;
 }

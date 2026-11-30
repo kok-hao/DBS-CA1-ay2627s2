@@ -3,20 +3,21 @@
 
 let review = null;
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
   if (!requireLogin()) return;
 
-  review = JSON.parse(localStorage.getItem("selectedReview"));
+  review = JSON.parse(localStorage.getItem('selectedReview'));
   if (!review) {
-    showMessage("No review selected. Choose one from My Reviews.", "warning");
+    showMessage('No review selected. Choose one from My Reviews.', 'warning');
     return;
   }
 
-  const commentWarning = review.commentCount > 0
-    ? `<div class="message warning">⚠️ This review has ${review.commentCount} comment(s). They will be deleted too.</div>`
-    : "";
+  const commentWarning =
+    review.commentCount > 0
+      ? `<div class="message warning">⚠️ This review has ${review.commentCount} comment(s). They will be deleted too.</div>`
+      : '';
 
-  document.getElementById("reviewPreview").innerHTML = `
+  document.getElementById('reviewPreview').innerHTML = `
     ${commentWarning}
     <div class="card">
       <div class="review-header">
@@ -36,20 +37,22 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function confirmDelete() {
-  const deleteBtn = document.getElementById("deleteBtn");
+  const deleteBtn = document.getElementById('deleteBtn');
   deleteBtn.disabled = true;
   try {
-    const { ok, data } = await apiRequest("/api/review/delete", "DELETE", { reviewId: review.reviewId });
+    const { ok, data } = await apiRequest('/api/review/delete', 'DELETE', {
+      reviewId: review.reviewId,
+    });
     if (ok) {
-      localStorage.removeItem("selectedReview");
-      document.getElementById("reviewPreview").innerHTML = "";
-      showMessage(`${data.message} Redirecting to your reviews...`, "success");
-      setTimeout(() => (window.location.href = "/review/retrieve/all"), 1200);
+      localStorage.removeItem('selectedReview');
+      document.getElementById('reviewPreview').innerHTML = '';
+      showMessage(`${data.message} Redirecting to your reviews...`, 'success');
+      setTimeout(() => (window.location.href = '/review/retrieve/all'), 1200);
       return;
     }
-    showMessage(data.message, "error");
+    showMessage(data.message, 'error');
   } catch (err) {
-    showMessage("Cannot connect to server. Is the app running?", "error");
+    showMessage('Cannot connect to server. Is the app running?', 'error');
   }
   deleteBtn.disabled = false;
 }

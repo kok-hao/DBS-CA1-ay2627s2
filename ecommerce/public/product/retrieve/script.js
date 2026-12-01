@@ -12,27 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProducts();
 });
 
-// =============================================================
-// TODO: Implement this function to create a comment
-// This function should:
-// 1. Read the review ID and comment text from the form
-// 2. Send a POST request to /api/comment/create
-// 3. Display a success or error message
-// =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
-}
-
-// =============================================================
-// TODO: Implement this function to delete a comment
-// This function should:
-// 1. Read the comment ID from the form
-// 2. Send a DELETE request to /api/comment/delete
-// 3. Display a success or error message
-// =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
-}
+// createComment() and deleteComment() (the starter's TODOs) are in comments.js,
+// together with the reviews + nested comments pop-up.
 
 async function loadProducts() {
   const token = localStorage.getItem("token");
@@ -88,6 +69,9 @@ function renderProducts(products) {
           <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
             ✍️ Write a Review
           </button>
+          <button class="btn-comments" onclick="openReviews(${p.id})">
+            💬 Reviews &amp; Comments
+          </button>
         </div>
       </div>`;
   }).join("");
@@ -119,10 +103,7 @@ function goToReview(productId, productName) {
   window.location.href = "/review/create";
 }
 
-function logout() {
-  localStorage.clear();
-  window.location.href = "/auth/login";
-}
+// logout() comes from /review/common.js
 
 function showError(msg) {
   const el = document.getElementById("message");

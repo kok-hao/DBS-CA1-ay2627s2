@@ -85,6 +85,20 @@
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
 
+  <!-- Reviews + comments pop-up (filled by comments.js) -->
+  <div id="reviewModal" class="modal hidden" onclick="closeReviews(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Reviews</h2>
+        <button class="modal-close" onclick="closeReviews()" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- common.js: escapeHtml, formatDate, renderStars, apiRequest, logout -->
+  <script src="/review/common.js"></script>
   <script src="/product/retrieve/script.js"></script>
+  <script src="/product/retrieve/comments.js"></script>
 </body>
 </html>

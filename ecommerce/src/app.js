@@ -6,6 +6,7 @@ const memberRouter = require('./routers/Member.router');
 const productRouter = require('./routers/Product.router');
 const reviewRouter = require('./routers/Review.router');
 const commentRouter = require('./routers/Comment.router');
+const adminRouter = require('./routers/Admin.router');
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use('/api/auth', memberRouter);
 app.use('/api/product', productRouter);
 app.use('/api/review', reviewRouter);
 app.use('/api/comment', commentRouter);
+app.use('/api/admin', adminRouter);
 
 // ==============================
 // HTML PAGES

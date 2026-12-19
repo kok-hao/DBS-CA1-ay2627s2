@@ -5,6 +5,7 @@
 const STATUS_BY_SQLSTATE = {
   22023: 400, // invalid_parameter_value     - bad input (rating, blank text)
   '22P02': 400, // invalid_text_representation - e.g. rating "abc" can't become INTEGER
+  22007: 400, // invalid_datetime_format     - e.g. startDate "abc" can't become DATE
   42501: 403, // insufficient_privilege      - not the owner / not allowed
   P0002: 404, // no_data_found               - member / product / review missing
   23505: 409, // unique_violation            - already exists

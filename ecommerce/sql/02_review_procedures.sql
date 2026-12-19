@@ -123,7 +123,9 @@ BEGIN
             USING ERRCODE = 'no_data_found';
     END IF;
 
-    IF v_owner_id <> p_member_id THEN
+    -- IS DISTINCT FROM (not <>) so a NULL member id is rejected too:
+    -- "owner <> NULL" is NULL, which IF treats as false and would skip this check.
+    IF v_owner_id IS DISTINCT FROM p_member_id THEN
         RAISE EXCEPTION 'You can only update your own reviews.'
             USING ERRCODE = 'insufficient_privilege';
     END IF;
@@ -176,7 +178,8 @@ BEGIN
             USING ERRCODE = 'no_data_found';
     END IF;
 
-    IF v_owner_id <> p_member_id THEN
+    -- IS DISTINCT FROM so a NULL member id is rejected (see update_review)
+    IF v_owner_id IS DISTINCT FROM p_member_id THEN
         RAISE EXCEPTION 'You can only delete your own reviews.'
             USING ERRCODE = 'insufficient_privilege';
     END IF;

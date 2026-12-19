@@ -220,7 +220,8 @@ BEGIN
             USING ERRCODE = 'no_data_found';
     END IF;
 
-    IF v_comment.member_id <> p_member_id THEN
+    -- IS DISTINCT FROM so a NULL member id is rejected (see update_review)
+    IF v_comment.member_id IS DISTINCT FROM p_member_id THEN
         RAISE EXCEPTION 'You can only delete your own comments.'
             USING ERRCODE = 'insufficient_privilege';
     END IF;

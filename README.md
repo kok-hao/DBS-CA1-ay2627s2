@@ -57,6 +57,9 @@ npm run dev     # restarts on changes (nodemon)
 npm start
 ```
 
+These work from `ecommerce/` and also from the repo root (a small root `package.json` forwards
+`npm run dev` / `npm start` to the app, and `npm run setup` does the install).
+
 Open <http://localhost:3000>.
 
 ## Using the app

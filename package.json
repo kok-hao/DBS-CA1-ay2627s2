@@ -1,0 +1,10 @@
+{
+  "name": "dbs-ca1",
+  "private": true,
+  "description": "Shortcuts so the app in ecommerce/ can be run from the repo root",
+  "scripts": {
+    "setup": "npm --prefix ecommerce install",
+    "dev": "npm --prefix ecommerce run dev",
+    "start": "npm --prefix ecommerce start"
+  }
+}

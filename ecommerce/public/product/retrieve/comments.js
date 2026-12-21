@@ -87,7 +87,7 @@ function renderReview(review) {
         <div class="comment-form">
           <textarea id="new-comment-${review.id}" class="comment-input"
             placeholder="Write a comment..."></textarea>
-          <button class="btn-sm btn-primary" onclick="createComment(${review.id})">
+          <button class="btn-sm btn-primary" onclick="window.createComment(${review.id})">
             Post Comment
           </button>
         </div>
@@ -157,7 +157,7 @@ function renderComment(comment, reviewId) {
           placeholder="Write a reply..."></textarea>
         <div class="btn-row">
           <button class="btn-sm btn-primary"
-            onclick="createComment(${reviewId}, ${comment.commentId})">Post Reply</button>
+            onclick="window.createComment(${reviewId}, ${comment.commentId})">Post Reply</button>
           <button class="btn-sm btn-secondary"
             onclick="toggleReplyForm(${comment.commentId})">Cancel</button>
         </div>
@@ -170,6 +170,9 @@ function toggleReplyForm(commentId) {
 }
 
 // parentCommentId null -> top-level comment on the review, otherwise a reply
+// Called from the buttons as window.createComment(...): inside an inline onclick,
+// a bare createComment(...) resolves to the browser's built-in
+// document.createComment() first, so the click would silently do nothing.
 async function createComment(reviewId, parentCommentId = null) {
   const inputId = parentCommentId ? `reply-text-${parentCommentId}` : `new-comment-${reviewId}`;
   const input = document.getElementById(inputId);
